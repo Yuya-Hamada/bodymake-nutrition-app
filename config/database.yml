@@ -1,0 +1,24 @@
+default: &default
+  adapter: mysql2
+  encoding: utf8mb4
+  pool: <%= ENV.fetch("RAILS_MAX_THREADS", 5).to_i %>
+  username: root
+  password: <%= ENV.fetch("DB_PASSWORD", "") %>
+  host: <%= ENV.fetch("DB_HOST", "127.0.0.1") %>
+
+development:
+  <<: *default
+  database: bodymake_nutrition_app_development
+
+test:
+  <<: *default
+  database: bodymake_nutrition_app_test
+
+production:
+  primary:
+    <<: *default
+    database: <%= ENV.fetch("MYSQLDATABASE", "bodymake_nutrition_app_production") %>
+    username: <%= ENV.fetch("MYSQLUSER", "root") %>
+    password: <%= ENV.fetch("MYSQLPASSWORD", "") %>
+    host: <%= ENV.fetch("MYSQLHOST", "127.0.0.1") %>
+    port: <%= ENV.fetch("MYSQLPORT", "3306").to_i %>

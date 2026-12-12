@@ -1,0 +1,81 @@
+<section class="daily-nutrition-summary">
+  <h2>1日の摂取量</h2>
+
+  <p class="daily-nutrition-record-count">
+    食事記録：<strong><%= @nutrition_summary[:record_count] %>件</strong>
+  </p>
+
+  <% metrics = [
+    { label: "エネルギー", key: :energy_kcal, target: :target_calories_kcal, unit: "kcal" },
+    { label: "たんぱく質", key: :protein_g, target: :target_protein_g, unit: "g" },
+    { label: "脂質", key: :fat_g, target: :target_fat_g, unit: "g" },
+    { label: "炭水化物", key: :carbohydrate_g, target: :target_carbohydrate_g, unit: "g" }
+  ] %>
+
+  <div class="daily-nutrition-grid">
+    <% metrics.each do |metric| %>
+      <% value = @nutrition_summary[metric[:key]] %>
+      <% target = @user_profile&.public_send(metric[:target]) %>
+
+      <article class="daily-nutrition-item" data-nutrient="<%= metric[:key] %>">
+        <h3><%= metric[:label] %></h3>
+
+        <p class="daily-nutrition-value">
+          <% if value.nil? %>
+            データ不足
+          <% else %>
+            <strong><%= number_with_precision(value, precision: 1) %></strong>
+            <%= metric[:unit] %>
+          <% end %>
+        </p>
+
+        <% if value.nil? %>
+          <p class="daily-nutrition-note">
+            一部の食品に栄養素データがないため、合計を算出できません。
+          </p>
+        <% elsif @user_profile.nil? %>
+          <p class="daily-nutrition-note">
+            目標値と比較するにはプロフィール登録が必要です。
+          </p>
+        <% elsif target.present? && target.to_f.positive? %>
+          <% percentage = value.to_f / target.to_f * 100 %>
+          <% remaining = target.to_f - value.to_f %>
+
+          <p class="daily-nutrition-target">
+            目標：<%= number_with_precision(target, precision: 1) %>
+            <%= metric[:unit] %>
+          </p>
+
+          <p class="daily-nutrition-percentage">
+            達成率：<%= number_with_precision(percentage, precision: 1) %>%
+          </p>
+
+          <progress value="<%= [percentage, 100].min %>" max="100">
+            <%= [percentage, 100].min %>%
+          </progress>
+
+          <p class="daily-nutrition-remaining">
+            <% if remaining >= 0 %>
+              目標まであと
+              <%= number_with_precision(remaining, precision: 1) %>
+              <%= metric[:unit] %>
+            <% else %>
+              目標を
+              <%= number_with_precision(remaining.abs, precision: 1) %>
+              <%= metric[:unit] %>
+              超過
+            <% end %>
+          </p>
+        <% else %>
+          <p class="daily-nutrition-note">目標値が設定されていません。</p>
+        <% end %>
+      </article>
+    <% end %>
+  </div>
+
+  <% unless @user_profile %>
+    <p class="daily-nutrition-profile-link">
+      <%= link_to "プロフィールを登録する", new_profile_path %>
+    </p>
+  <% end %>
+</section>

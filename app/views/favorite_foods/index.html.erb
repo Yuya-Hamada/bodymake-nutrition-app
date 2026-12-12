@@ -1,0 +1,39 @@
+<div class="favorite-foods-page">
+  <h1>お気に入り食品</h1>
+  <p>よく使う食品をすぐに食事記録へ登録できます。</p>
+
+  <% if @favorite_foods.any? %>
+    <div class="favorite-food-list">
+      <% @favorite_foods.each do |favorite| %>
+        <article class="favorite-food-card">
+          <div>
+            <h2><%= favorite.food.name %></h2>
+            <p>食品番号：<%= favorite.food.food_code %></p>
+            <p>
+              <%= number_with_precision(
+                favorite.food.energy_kcal_per_100g,
+                precision: 1,
+                strip_insignificant_zeros: true
+              ) %> kcal / 100g
+            </p>
+          </div>
+
+          <div class="favorite-food-actions">
+            <%= link_to "食事に記録",
+              new_food_record_path(food_id: favorite.food_id),
+              class: "food-record-primary-link" %>
+
+            <%= button_to "お気に入り解除",
+              favorite_food_path(favorite),
+              method: :delete,
+              form: { data: { turbo_confirm: "お気に入りを解除しますか？" } } %>
+          </div>
+        </article>
+      <% end %>
+    </div>
+  <% else %>
+    <p class="food-no-results">お気に入りに登録した食品はありません。</p>
+  <% end %>
+
+  <%= link_to "食品を探す", foods_path %>
+</div>

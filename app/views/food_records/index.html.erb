@@ -1,0 +1,73 @@
+<div class="food-records-page">
+  <div class="food-records-heading">
+    <h1>食事記録</h1>
+    <%= link_to "食品を探す", foods_path, class: "food-record-link" %>
+  </div>
+
+  <div class="food-record-date-navigation">
+    <%= link_to "前の日", food_records_path(date: @date - 1) %>
+
+    <%= form_with url: food_records_path, method: :get, local: true do |form| %>
+      <%= form.date_field :date, value: @date %>
+      <%= form.submit "表示" %>
+    <% end %>
+
+    <%= link_to "次の日", food_records_path(date: @date + 1) %>
+  </div>
+
+  <p>
+    <%= link_to "前日の食事をコピー",
+      new_food_record_copy_path(date: @date),
+      class: "food-record-link" %>
+  </p>
+
+  <p class="food-record-selected-date">
+    <%= @date.strftime("%Y年%m月%d日") %> の食事
+  </p>
+
+  <%= render "daily_nutrition_summary" %>
+
+  <% meal_labels = {
+    "breakfast" => "朝食",
+    "lunch" => "昼食",
+    "dinner" => "夕食",
+    "snack" => "間食"
+  } %>
+
+  <% FoodRecord.meal_types.keys.each do |meal_type| %>
+    <% records = @food_records.select { |record| record.meal_type == meal_type } %>
+
+    <section class="food-record-meal">
+      <h2><%= meal_labels.fetch(meal_type) %></h2>
+
+      <% if records.any? %>
+        <div class="food-record-list">
+          <% records.each do |record| %>
+            <article class="food-record-card">
+              <div>
+                <h3><%= record.food.name %></h3>
+                <p>
+                  摂取量：
+                  <%= number_with_precision(record.quantity_g, precision: 1, strip_insignificant_zeros: true) %> g
+                </p>
+              </div>
+
+              <div class="food-record-actions">
+                <%= link_to "編集", edit_food_record_path(record) %>
+                <%= button_to "削除",
+                  food_record_path(record),
+                  method: :delete,
+                  form: { data: { turbo_confirm: "この食事記録を削除しますか？" } } %>
+              </div>
+            </article>
+          <% end %>
+        </div>
+      <% else %>
+        <p class="food-record-empty">まだ記録がありません。</p>
+      <% end %>
+    </section>
+  <% end %>
+
+  <%= link_to "食事を記録する", new_food_record_path(date: @date),
+    class: "food-record-primary-link" %>
+</div>

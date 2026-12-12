@@ -1,0 +1,89 @@
+<div class="food-search-page">
+  <div class="food-search-heading">
+    <h1>食品を探す</h1>
+    <p>食品名や食品番号から食品を検索できます。</p>
+  </div>
+
+  <%= form_with url: foods_path, method: :get, local: true, class: "food-search-form" do |form| %>
+    <%= form.label :q, "食品名・食品番号" %>
+    <div class="food-search-controls">
+      <%= form.search_field :q,
+        value: @query,
+        placeholder: "例：納豆、鶏むね肉、04046" %>
+      <%= form.submit "検索" %>
+    </div>
+  <% end %>
+
+  <p class="food-search-count">
+    検索結果：<strong><%= @total_count %>件</strong>
+  </p>
+
+  <% if @foods.any? %>
+    <div class="food-results">
+      <% @foods.each do |food| %>
+        <% favorite = @favorite_foods_by_food_id[food.id] %>
+
+        <article class="food-result-card">
+          <div class="food-result-heading">
+            <h2><%= food.name %></h2>
+            <span>食品番号：<%= food.food_code %></span>
+          </div>
+
+          <p class="food-energy">
+            <strong>
+              <%= number_with_precision(food.energy_kcal_per_100g, precision: 1, strip_insignificant_zeros: true) %> kcal
+            </strong>
+            <span>100gあたり</span>
+          </p>
+
+          <dl class="food-macros">
+            <div>
+              <dt>たんぱく質</dt>
+              <dd><%= food.protein_g_per_100g.nil? ? "—" : "#{number_with_precision(food.protein_g_per_100g, precision: 1, strip_insignificant_zeros: true)} g" %></dd>
+            </div>
+            <div>
+              <dt>脂質</dt>
+              <dd><%= food.fat_g_per_100g.nil? ? "—" : "#{number_with_precision(food.fat_g_per_100g, precision: 1, strip_insignificant_zeros: true)} g" %></dd>
+            </div>
+            <div>
+              <dt>炭水化物</dt>
+              <dd><%= food.carbohydrate_g_per_100g.nil? ? "—" : "#{number_with_precision(food.carbohydrate_g_per_100g, precision: 1, strip_insignificant_zeros: true)} g" %></dd>
+            </div>
+          </dl>
+
+          <%= link_to "食事に記録",
+            new_food_record_path(food_id: food.id),
+            class: "food-record-link" %>
+
+          <% if favorite %>
+            <%= button_to "お気に入り解除",
+              favorite_food_path(favorite),
+              method: :delete %>
+          <% else %>
+            <%= button_to "お気に入りに登録",
+              favorite_foods_path(food_id: food.id),
+              method: :post %>
+          <% end %>
+        </article>
+      <% end %>
+    </div>
+  <% else %>
+    <p class="food-no-results">
+      該当する食品が見つかりませんでした。検索する食品名や食品番号を変更してください。
+    </p>
+  <% end %>
+
+  <% if @total_pages > 1 %>
+    <nav class="food-pagination" aria-label="食品検索ページ">
+      <% if @page > 1 %>
+        <%= link_to "前へ", foods_path(q: @query, page: @page - 1) %>
+      <% end %>
+
+      <span><%= @page %> / <%= @total_pages %> ページ</span>
+
+      <% if @page < @total_pages %>
+        <%= link_to "次へ", foods_path(q: @query, page: @page + 1) %>
+      <% end %>
+    </nav>
+  <% end %>
+</div>

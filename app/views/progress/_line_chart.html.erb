@@ -1,0 +1,44 @@
+<section class="progress-chart-section" data-chart="<%= chart_key %>">
+  <h2><%= title %></h2>
+
+  <% if points.any? %>
+    <div class="progress-chart-container">
+      <svg class="progress-chart"
+           viewBox="0 0 700 260"
+           role="img"
+           aria-label="<%= title %>">
+        <line x1="40" y1="220" x2="660" y2="220" class="chart-axis" />
+
+        <polyline
+          points="<%= points.map { |point| "#{point[:x]},#{point[:y]}" }.join(' ') %>"
+          class="chart-line"
+        />
+
+        <% points.each do |point| %>
+          <circle
+            cx="<%= point[:x] %>"
+            cy="<%= point[:y] %>"
+            r="5"
+            class="chart-point"
+          />
+        <% end %>
+      </svg>
+    </div>
+
+    <div class="progress-chart-labels">
+      <span><%= points.first[:label] %></span>
+      <% if points.size > 2 %>
+        <span><%= points[points.size / 2][:label] %></span>
+      <% end %>
+      <% if points.size > 1 %>
+        <span><%= points.last[:label] %></span>
+      <% end %>
+    </div>
+
+    <p class="progress-chart-period">
+      直近30日間・<%= points.size %>件の記録（<%= unit %>）
+    </p>
+  <% else %>
+    <p class="progress-chart-empty">まだ記録がありません。</p>
+  <% end %>
+</section>

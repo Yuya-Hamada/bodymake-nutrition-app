@@ -1,0 +1,112 @@
+<div class="progress-page">
+  <h1>目標への進捗</h1>
+  <p class="progress-page-description">身体と食事の変化を振り返りましょう。</p>
+
+  <section class="progress-message">
+    <p class="eyebrow">YOUR PROGRESS</p>
+    <h2>今日までの取り組み</h2>
+    <p><%= @progress_message %></p>
+  </section>
+
+  <section class="progress-target-section">
+    <h2>現在値と目標値</h2>
+
+    <div class="progress-target-grid">
+      <article>
+        <h3>体重</h3>
+        <p>
+          現在：
+          <strong>
+            <%= @latest_measurement ? "#{number_with_precision(@latest_measurement.weight_kg, precision: 1)} kg" : "未記録" %>
+          </strong>
+        </p>
+        <p>目標：<%= number_with_precision(@user_profile.target_weight_kg, precision: 1) %> kg</p>
+      </article>
+
+      <article>
+        <h3>体脂肪率</h3>
+        <p>
+          現在：
+          <strong>
+            <%= @latest_measurement&.body_fat_percentage ? "#{number_with_precision(@latest_measurement.body_fat_percentage, precision: 1)} %" : "未記録" %>
+          </strong>
+        </p>
+        <p>目標：<%= number_with_precision(@user_profile.target_body_fat_percentage, precision: 1) %> %</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="progress-charts">
+    <h2>身体の推移</h2>
+
+    <%= render "line_chart",
+      title: "体重の推移",
+      unit: "kg",
+      chart_key: "weight",
+      points: @weight_points %>
+
+    <%= render "line_chart",
+      title: "体脂肪率の推移",
+      unit: "%",
+      chart_key: "body_fat",
+      points: @body_fat_points %>
+  </section>
+
+  <section class="progress-charts">
+    <h2>食事の推移</h2>
+
+    <%= render "line_chart",
+      title: "1日の摂取カロリー",
+      unit: "kcal",
+      chart_key: "calories",
+      points: @calorie_points %>
+  </section>
+
+  <section class="progress-pfc-section">
+    <h2>日ごとのPFC記録</h2>
+
+    <% if @daily_nutrition.any? %>
+      <div class="progress-table-wrapper">
+        <table class="progress-pfc-table">
+          <thead>
+            <tr>
+              <th>日付</th>
+              <th>カロリー</th>
+              <th>たんぱく質</th>
+              <th>脂質</th>
+              <th>炭水化物</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% @daily_nutrition.reverse_each do |item| %>
+              <% summary = item[:summary] %>
+              <tr>
+                <td><%= item[:date].strftime("%m/%d") %></td>
+                <td><%= summary[:energy_kcal].nil? ? "データ不足" : "#{number_with_precision(summary[:energy_kcal], precision: 1)} kcal" %></td>
+                <td><%= summary[:protein_g].nil? ? "データ不足" : "#{number_with_precision(summary[:protein_g], precision: 1)} g" %></td>
+                <td><%= summary[:fat_g].nil? ? "データ不足" : "#{number_with_precision(summary[:fat_g], precision: 1)} g" %></td>
+                <td><%= summary[:carbohydrate_g].nil? ? "データ不足" : "#{number_with_precision(summary[:carbohydrate_g], precision: 1)} g" %></td>
+              </tr>
+            <% end %>
+          </tbody>
+        </table>
+      </div>
+    <% else %>
+      <p class="progress-chart-empty">まだ食事記録がありません。</p>
+    <% end %>
+
+    <p class="progress-target-note">
+      1日の目標：
+      <%= @user_profile.target_calories_kcal %> kcal /
+      P <%= @user_profile.target_protein_g %> g /
+      F <%= @user_profile.target_fat_g %> g /
+      C <%= @user_profile.target_carbohydrate_g %> g
+    </p>
+  </section>
+
+  <div class="progress-page-links">
+    <%= link_to "食事記録を見る", food_records_path %>
+    <%= link_to "身体の記録を見る", body_measurements_path %>
+    <%= link_to "プロフィールを見る", profile_path %>
+  </div>
+</div>
