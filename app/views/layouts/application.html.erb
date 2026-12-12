@@ -1,29 +1,46 @@
 <!DOCTYPE html>
-<html>
+<html lang="ja">
   <head>
     <title><%= content_for(:title) || "Bodymake Nutrition App" %></title>
     <meta name="viewport" content="width=device-width,initial-scale=1">
-    <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="application-name" content="Bodymake Nutrition App">
-    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="description" content="食事管理を通じて理想の身体づくりをサポートするWebアプリです。">
     <%= csrf_meta_tags %>
     <%= csp_meta_tag %>
-
     <%= yield :head %>
-
-    <%# Enable PWA manifest for installable apps (make sure to enable in config/routes.rb too!) %>
-    <%#= tag.link rel: "manifest", href: pwa_manifest_path(format: :json) %>
-
-    <link rel="icon" href="/icon.png" type="image/png">
-    <link rel="icon" href="/icon.svg" type="image/svg+xml">
-    <link rel="apple-touch-icon" href="/icon.png">
-
-    <%# Includes all stylesheet files in app/assets/stylesheets %>
     <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
     <%= javascript_importmap_tags %>
   </head>
 
   <body>
-    <%= yield %>
+    <header class="site-header">
+      <div class="header-inner">
+        <%= link_to "Bodymake Nutrition", root_path, class: "brand" %>
+
+        <nav class="header-nav">
+      <%= link_to "食品を探す", foods_path %>
+      <%= link_to "お気に入り食品", favorite_foods_path %>
+      <%= link_to "食事記録", food_records_path %>
+      <%= link_to "身体の記録", body_measurements_path %>
+      <%= link_to "進捗を見る", progress_path %>
+          <% if user_signed_in? %>
+            <span class="header-email"><%= current_user.email %></span>
+            <%= button_to "ログアウト", destroy_user_session_path,
+                  method: :delete, class: "button button-outline" %>
+          <% else %>
+            <%= link_to "ログイン", new_user_session_path, class: "nav-link" %>
+            <%= link_to "新規登録", new_user_registration_path, class: "button button-primary" %>
+          <% end %>
+        </nav>
+      </div>
+    </header>
+
+    <main class="main-container">
+      <%= render "shared/flash" %>
+      <%= yield %>
+    </main>
+
+    <footer class="site-footer">
+      <p>&copy; <%= Date.current.year %> Bodymake Nutrition App</p>
+    </footer>
   </body>
 </html>

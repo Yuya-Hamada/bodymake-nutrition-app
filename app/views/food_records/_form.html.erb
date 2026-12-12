@@ -1,0 +1,121 @@
+<%= form_with model: @food_record, class: "food-record-form" do |form| %>
+  <% if @food_record.errors.any? %>
+    <div class="form-errors">
+      <p>入力内容を確認してください。</p>
+      <ul>
+        <% @food_record.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <% if @food_record.new_record? %>
+    <div class="quick-food-groups">
+      <% if @favorite_foods.any? %>
+        <section class="quick-food-group">
+          <h3>お気に入り食品</h3>
+          <div class="quick-food-list">
+            <% @favorite_foods.each do |food| %>
+              <%= link_to food.name,
+                new_food_record_path(food_id: food.id, date: @food_record.recorded_on),
+                class: "quick-food-link" %>
+            <% end %>
+          </div>
+        </section>
+      <% end %>
+
+      <% if @recent_foods.any? %>
+        <section class="quick-food-group recent-foods">
+          <h3>最近使った食品</h3>
+          <div class="quick-food-list">
+            <% @recent_foods.each do |food| %>
+              <%= link_to food.name,
+                new_food_record_path(food_id: food.id, date: @food_record.recorded_on),
+                class: "quick-food-link" %>
+            <% end %>
+          </div>
+        </section>
+      <% end %>
+    </div>
+  <% end %>
+
+  <div class="form-field">
+    <%= label_tag :food_search, "食品" %>
+
+    <div
+      class="food-autocomplete"
+      data-controller="food-autocomplete"
+      data-food-autocomplete-url-value="<%= suggestions_foods_path(format: :json) %>"
+    >
+      <%= text_field_tag :food_search,
+        params[:food_search].presence || Food.find_by(id: @food_record.food_id)&.name,
+        id: "food-search-input",
+        placeholder: "食品名または食品番号を入力",
+        autocomplete: "off",
+        required: true,
+        role: "combobox",
+        aria: {
+          autocomplete: "list",
+          controls: "food-suggestions",
+          expanded: false,
+          haspopup: "listbox"
+        },
+        data: {
+          food_autocomplete_target: "input",
+          action: "input->food-autocomplete#search keydown->food-autocomplete#keydown"
+        } %>
+
+      <%= form.hidden_field :food_id,
+        data: { food_autocomplete_target: "foodId" } %>
+
+      <ul
+        id="food-suggestions"
+        class="food-autocomplete-suggestions"
+        role="listbox"
+        aria-label="食品候補"
+        data-food-autocomplete-target="suggestions"
+        hidden
+      ></ul>
+
+      <p
+        class="food-autocomplete-selected"
+        role="status"
+        aria-live="polite"
+        data-food-autocomplete-target="selected"
+      >
+        <% if @food_record.food_id.present? %>
+          食品が選択されています。
+        <% else %>
+          入力すると食品候補が表示されます。
+        <% end %>
+      </p>
+    </div>
+  </div>
+
+  <div class="form-field">
+    <%= form.label :recorded_on, "食事の日付" %>
+    <%= form.date_field :recorded_on, required: true %>
+  </div>
+
+  <div class="form-field">
+    <%= form.label :meal_type, "食事区分" %>
+    <%= form.select :meal_type,
+      [["朝食", "breakfast"], ["昼食", "lunch"], ["夕食", "dinner"], ["間食", "snack"]],
+      { include_blank: "食事区分を選択してください" },
+      required: true %>
+  </div>
+
+  <div class="form-field">
+    <%= form.label :quantity_g, "摂取量（g）" %>
+    <%= form.number_field :quantity_g,
+      min: 0.1, max: 10000, step: 0.1,
+      placeholder: "例：100",
+      required: true %>
+  </div>
+
+  <div class="food-record-form-actions">
+    <%= form.submit @food_record.persisted? ? "更新する" : "記録する" %>
+    <%= link_to "キャンセル", food_records_path(date: @food_record.recorded_on) %>
+  </div>
+<% end %>

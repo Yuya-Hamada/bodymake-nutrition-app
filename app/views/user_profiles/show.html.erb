@@ -1,0 +1,60 @@
+<section class="auth-section">
+  <div class="auth-card profile-card">
+    <p class="eyebrow">YOUR PROFILE</p>
+    <h1>プロフィール・目標</h1>
+
+    <section class="nutrition-target">
+      <h2>1日の摂取目安</h2>
+
+      <p class="target-calories">
+        <%= number_with_delimiter(@user_profile.target_calories_kcal) %>
+        <span>kcal</span>
+      </p>
+
+      <dl class="nutrition-details">
+        <dt>たんぱく質</dt>
+        <dd><%= @user_profile.target_protein_g %> g</dd>
+
+        <dt>脂質</dt>
+        <dd><%= @user_profile.target_fat_g %> g</dd>
+
+        <dt>炭水化物</dt>
+        <dd><%= @user_profile.target_carbohydrate_g %> g</dd>
+      </dl>
+
+      <p class="form-help">
+        登録された身体情報と目標から算出した推定値です。
+        実際の必要量には個人差があります。
+      </p>
+    </section>
+
+    <dl class="profile-details">
+      <dt>年齢</dt>
+      <dd><%= @user_profile.age %>歳</dd>
+
+      <dt>性別区分</dt>
+      <dd><%= @user_profile.sex == "male" ? "男性" : "女性" %></dd>
+
+      <dt>身長</dt>
+      <dd><%= @user_profile.height_cm %> cm</dd>
+
+      <dt>現在の体重</dt>
+      <dd><%= @latest_measurement&.weight_kg || "未登録" %><%= " kg" if @latest_measurement %></dd>
+
+      <dt>現在の体脂肪率</dt>
+      <dd><%= @latest_measurement&.body_fat_percentage ? "#{@latest_measurement.body_fat_percentage} %" : "未登録" %></dd>
+
+      <dt>目標体重</dt>
+      <dd><%= @user_profile.target_weight_kg %> kg</dd>
+
+      <dt>目標体脂肪率</dt>
+      <dd><%= @user_profile.target_body_fat_percentage %> %</dd>
+
+      <dt>身体活動レベル</dt>
+      <dd><%= { "low" => "低い", "normal" => "ふつう", "high" => "高い" }[@user_profile.activity_level] %></dd>
+    </dl>
+
+    <%= link_to "プロフィールを編集する", edit_profile_path, class: "button button-primary" %>
+    <%= link_to "体重・体脂肪率の記録を見る", body_measurements_path, class: "button" %>
+  </div>
+</section>

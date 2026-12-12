@@ -1,0 +1,56 @@
+<div class="body-measurements-page">
+  <div class="body-measurements-heading">
+    <div>
+      <h1>体重・体脂肪率の記録</h1>
+      <p>日々の身体の変化を記録できます。</p>
+    </div>
+
+    <%= link_to "新しく記録する", new_body_measurement_path,
+      class: "body-measurement-primary-link" %>
+  </div>
+
+  <% if @body_measurements.any? %>
+    <div class="body-measurement-history">
+      <% @body_measurements.each do |measurement| %>
+        <article class="body-measurement-card">
+          <div class="body-measurement-card-date">
+            <strong><%= measurement.measured_on.strftime("%Y年%m月%d日") %></strong>
+          </div>
+
+          <dl>
+            <div>
+              <dt>体重</dt>
+              <dd><%= number_with_precision(measurement.weight_kg, precision: 1) %> kg</dd>
+            </div>
+
+            <div>
+              <dt>体脂肪率</dt>
+              <dd>
+                <% if measurement.body_fat_percentage.nil? %>
+                  未測定
+                <% else %>
+                  <%= number_with_precision(measurement.body_fat_percentage, precision: 1) %> %
+                <% end %>
+              </dd>
+            </div>
+          </dl>
+
+          <div class="body-measurement-actions">
+            <%= link_to "編集", edit_body_measurement_path(measurement) %>
+
+            <%= button_to "削除",
+              body_measurement_path(measurement),
+              method: :delete,
+              form: { data: { turbo_confirm: "この測定記録を削除しますか？" } } %>
+          </div>
+        </article>
+      <% end %>
+    </div>
+  <% else %>
+    <p class="body-measurement-empty">
+      まだ測定記録がありません。最初の記録を登録しましょう。
+    </p>
+  <% end %>
+
+  <%= link_to "プロフィールに戻る", profile_path %>
+</div>

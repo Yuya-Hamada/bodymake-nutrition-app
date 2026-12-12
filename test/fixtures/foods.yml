@@ -1,0 +1,19 @@
+natto:
+  food_code: "04046"
+  name: "だいず　［納豆類］　糸引き納豆"
+  energy_kcal_per_100g: 184.0
+  protein_g_per_100g: 16.5
+  fat_g_per_100g: 10.0
+  carbohydrate_g_per_100g: 12.1
+  data_source_version: "2023補遺"
+
+<% 21.times do |i| %>
+food_<%= i + 1 %>:
+  food_code: "<%= format('%05d', 90001 + i) %>"
+  name: "テスト食品<%= i + 1 %>"
+  energy_kcal_per_100g: 100.0
+  protein_g_per_100g: 10.0
+  fat_g_per_100g: 5.0
+  carbohydrate_g_per_100g: 15.0
+  data_source_version: "テストデータ"
+<% end %>

@@ -1,0 +1,60 @@
+<%= form_with model: @user_profile, url: profile_path, class: "profile-form" do |form| %>
+  <% if @user_profile.errors.any? %>
+    <div class="flash flash-alert" role="alert">
+      <p>入力内容を確認してください。</p>
+      <ul>
+        <% @user_profile.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="form-field">
+    <%= form.label :age, "年齢（18〜79歳）" %>
+    <%= form.number_field :age, min: 18, max: 79, required: true %>
+  </div>
+
+  <div class="form-field">
+    <%= form.label :sex, "性別区分（基礎代謝量の推定式に使用）" %>
+    <%= form.select :sex, [["男性", "male"], ["女性", "female"]], { prompt: "選択してください" }, required: true %>
+  </div>
+
+  <div class="form-field">
+    <%= form.label :height_cm, "身長（cm）" %>
+    <%= form.number_field :height_cm, min: 1, max: 250, step: 0.01, required: true %>
+  </div>
+
+  <div class="form-field">
+    <%= form.label :current_weight_kg, "現在の体重（kg）" %>
+    <%= form.number_field :current_weight_kg, value: @user_profile.current_weight_kg, min: 0.01, step: 0.01, required: true %>
+  </div>
+
+  <div class="form-field">
+    <%= form.label :current_body_fat_percentage, "現在の体脂肪率（%・任意）" %>
+    <%= form.number_field :current_body_fat_percentage, value: @user_profile.current_body_fat_percentage, min: 0, max: 100, step: 0.01 %>
+  </div>
+
+  <div class="form-field">
+    <%= form.label :target_weight_kg, "目標体重（kg）" %>
+    <%= form.number_field :target_weight_kg, min: 0.01, step: 0.01, required: true %>
+  </div>
+
+  <div class="form-field">
+    <%= form.label :target_body_fat_percentage, "目標体脂肪率（%）" %>
+    <%= form.number_field :target_body_fat_percentage, min: 0, max: 100, step: 0.01, required: true %>
+  </div>
+
+  <div class="form-field">
+    <%= form.label :activity_level, "身体活動レベル" %>
+    <%= form.select :activity_level,
+      [["低い：座っている時間が長い", "low"],
+       ["ふつう：通勤・家事・軽い運動などがある", "normal"],
+       ["高い：立ち仕事や活発な運動習慣がある", "high"]],
+      { prompt: "選択してください" },
+      required: true %>
+    <p class="form-help">75〜79歳の方は「高い」を選択できません。</p>
+  </div>
+
+  <%= form.submit "保存する", class: "button button-primary button-large" %>
+<% end %>

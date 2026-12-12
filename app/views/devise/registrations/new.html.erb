@@ -1,0 +1,56 @@
+<section class="auth-section">
+  <div class="auth-card">
+    <p class="eyebrow">CREATE ACCOUNT</p>
+    <h1>新規登録</h1>
+    <p class="auth-description">
+      アカウントを作成して、理想の身体づくりを始めましょう。
+    </p>
+
+    <% if resource.errors.any? %>
+      <div class="form-errors">
+        <p>入力内容を確認してください。</p>
+        <ul>
+          <% resource.errors.full_messages.each do |message| %>
+            <li><%= message %></li>
+          <% end %>
+        </ul>
+      </div>
+    <% end %>
+
+    <%= form_with model: resource, as: resource_name,
+          url: registration_path(resource_name), local: true do |form| %>
+      <div class="form-field">
+        <%= form.label :email, "メールアドレス" %>
+        <%= form.email_field :email, autofocus: true,
+              autocomplete: "email", required: true,
+              placeholder: "example@example.com" %>
+      </div>
+
+      <div class="form-field">
+        <%= form.label :password, "パスワード" %>
+        <%= form.password_field :password,
+              autocomplete: "new-password", required: true,
+              placeholder: "パスワードを入力" %>
+        <small>
+          <% if @minimum_password_length %>
+            <%= @minimum_password_length %>文字以上
+          <% end %>
+        </small>
+      </div>
+
+      <div class="form-field">
+        <%= form.label :password_confirmation, "パスワード（確認）" %>
+        <%= form.password_field :password_confirmation,
+              autocomplete: "new-password", required: true,
+              placeholder: "もう一度入力" %>
+      </div>
+
+      <%= form.submit "アカウントを作成", class: "button button-primary button-full" %>
+    <% end %>
+
+    <p class="auth-switch">
+      すでにアカウントをお持ちですか？
+      <%= link_to "ログインはこちら", new_user_session_path %>
+    </p>
+  </div>
+</section>

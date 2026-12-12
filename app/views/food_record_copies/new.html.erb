@@ -1,0 +1,47 @@
+<div class="food-records-page">
+  <h1>前日の食事記録をコピー</h1>
+
+  <p>
+    <%= @source_date.strftime("%Y年%m月%d日") %> の記録を
+    <%= @target_date.strftime("%Y年%m月%d日") %> にコピーします。
+  </p>
+
+  <p class="copy-warning">
+    コピー先に既存の記録がある場合も削除されず、コピーした記録が追加されます。
+  </p>
+
+  <% if @source_records.any? %>
+    <h2>コピーする内容（<%= @source_records.size %>件）</h2>
+
+    <div class="food-record-list">
+      <% @source_records.each do |record| %>
+        <article class="food-record-card">
+          <div>
+            <h3><%= record.food.name %></h3>
+            <p>
+              <%= {
+                "breakfast" => "朝食",
+                "lunch" => "昼食",
+                "dinner" => "夕食",
+                "snack" => "間食"
+              }.fetch(record.meal_type) %>
+              ・<%= number_with_precision(record.quantity_g, precision: 1, strip_insignificant_zeros: true) %> g
+            </p>
+          </div>
+        </article>
+      <% end %>
+    </div>
+
+    <p>コピー先の既存記録：<strong><%= @existing_count %>件</strong></p>
+
+    <%= form_with url: food_record_copy_path, method: :post, local: true do |form| %>
+      <%= form.hidden_field :target_date, value: @target_date %>
+      <%= form.submit "この内容をコピーする",
+        data: { turbo_confirm: "前日の食事記録をコピーしますか？既存の記録は削除されません。" } %>
+    <% end %>
+  <% else %>
+    <p class="food-record-empty">前日の食事記録がありません。</p>
+  <% end %>
+
+  <%= link_to "食事記録に戻る", food_records_path(date: @target_date) %>
+</div>

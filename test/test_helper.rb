@@ -1,3 +1,10 @@
+require "simplecov"
+SimpleCov.start do
+  cover "app/**/*.rb"
+  skip "/test/"
+  merge_subprocesses true
+end
+
 ENV["RAILS_ENV"] ||= "test"
 require_relative "../config/environment"
 require "rails/test_help"

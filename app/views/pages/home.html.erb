@@ -1,0 +1,78 @@
+<section class="hero">
+  <div class="hero-content">
+    <p class="eyebrow">BODYMAKE × NUTRITION</p>
+
+    <h1>
+      食事管理を、もっと簡単に。<br>
+      理想の身体づくりを、毎日の習慣に。
+    </h1>
+
+    <p class="hero-description">
+      自分に合った摂取カロリー・PFCの目安を確認し、
+      毎日の食事と身体の変化を記録できるサービスです。
+    </p>
+
+    <div class="hero-actions">
+      <% unless user_signed_in? %>
+        <%= link_to "無料で新規登録", new_user_registration_path,
+              class: "button button-primary button-large" %>
+        <%= link_to "ログイン", new_user_session_path,
+              class: "button button-outline button-large" %>
+      <% else %>
+        <div class="welcome-message">
+          <p>ログイン中です。食事管理を始めましょう！</p>
+          <% if current_user.user_profile %>
+            <%= link_to "プロフィール・目標を確認する", profile_path, class: "button button-primary" %>
+          <% else %>
+            <%= link_to "プロフィール・目標を登録する", new_profile_path, class: "button button-primary" %>
+          <% end %>
+        </div>
+      <% end %>
+    </div>
+  </div>
+</section>
+
+<section class="features">
+  <div class="section-heading">
+    <p class="eyebrow">FEATURES</p>
+    <h2>このアプリでできること</h2>
+    <p>目標設定から毎日の記録、進捗の振り返りまでをサポートします。</p>
+  </div>
+
+  <div class="feature-grid">
+    <article class="feature-card">
+      <div class="feature-number">01</div>
+      <h3>目標に合わせた栄養管理</h3>
+      <p>
+        身長・体重・年齢・身体活動レベルなどから、
+        摂取カロリーとPFCの目安を推定します。
+      </p>
+    </article>
+
+    <article class="feature-card">
+      <div class="feature-number">02</div>
+      <h3>毎日の食事記録</h3>
+      <p>
+        食べた食品と量を記録し、
+        1日のカロリー・PFCを把握できるようにします。
+      </p>
+    </article>
+
+    <article class="feature-card">
+      <div class="feature-number">03</div>
+      <h3>身体の変化を見える化</h3>
+      <p>
+        体重や体脂肪率などを記録し、
+        目標に向けた変化を振り返れるようにします。
+      </p>
+    </article>
+  </div>
+</section>
+
+<section class="closing-section">
+  <h2>理想の身体に向けた一歩を始めましょう。</h2>
+  <% unless user_signed_in? %>
+    <%= link_to "新規登録はこちら", new_user_registration_path,
+          class: "button button-primary button-large" %>
+  <% end %>
+</section>
