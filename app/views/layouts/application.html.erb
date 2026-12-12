@@ -31,6 +31,29 @@
             <%= link_to "新規登録", new_user_registration_path, class: "button button-primary" %>
           <% end %>
         </nav>
+
+        <details class="mobile-menu">
+          <summary class="mobile-menu-toggle" aria-label="メニューを開閉">
+            <span aria-hidden="true">☰</span>
+          </summary>
+
+          <nav class="mobile-menu-panel" aria-label="メインメニュー">
+            <%= link_to "食品を探す", foods_path %>
+            <%= link_to "お気に入り食品", favorite_foods_path %>
+            <%= link_to "食事記録", food_records_path %>
+            <%= link_to "身体の記録", body_measurements_path %>
+            <%= link_to "進捗を見る", progress_path %>
+
+            <% if user_signed_in? %>
+              <%= button_to "ログアウト", destroy_user_session_path,
+                    method: :delete, class: "button button-outline" %>
+            <% else %>
+              <%= link_to "ログイン", new_user_session_path, class: "nav-link" %>
+              <%= link_to "新規登録", new_user_registration_path,
+                    class: "button button-primary" %>
+            <% end %>
+          </nav>
+        </details>
       </div>
     </header>
 

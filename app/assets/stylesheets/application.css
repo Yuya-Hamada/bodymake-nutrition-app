@@ -59,6 +59,10 @@ a:hover {
   gap: 18px;
 }
 
+.mobile-menu {
+  display: none;
+}
+
 .header-email {
   color: var(--color-muted);
   font-size: 13px;
@@ -340,8 +344,80 @@ a:hover {
   }
 
   .header-nav {
-    gap: 10px;
+    display: none;
   }
+
+  .mobile-menu {
+    display: block;
+    position: relative;
+  }
+
+  .mobile-menu-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 1px solid var(--color-border);
+    border-radius: 10px;
+    background: var(--color-white);
+    color: var(--color-primary-dark);
+    font-size: 24px;
+    line-height: 1;
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .mobile-menu-toggle::-webkit-details-marker {
+    display: none;
+  }
+
+  .mobile-menu-toggle::marker {
+    content: "";
+  }
+
+  .mobile-menu-panel {
+    position: absolute;
+    top: calc(100% + 12px);
+    right: 0;
+    z-index: 1000;
+    width: min(280px, calc(100vw - 32px));
+    padding: 10px;
+    display: grid;
+    gap: 4px;
+    background: var(--color-white);
+    border: 1px solid var(--color-border);
+    border-radius: 12px;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.12);
+  }
+
+  .mobile-menu-panel a {
+    display: block;
+    padding: 10px 12px;
+    border-radius: 8px;
+    color: var(--color-primary-dark);
+    font-size: 15px;
+    line-height: 1.5;
+    white-space: normal;
+  }
+
+  .mobile-menu-panel a:hover {
+    background: var(--color-background);
+    opacity: 1;
+  }
+
+  .mobile-menu-panel form {
+    margin: 4px 0 0;
+  }
+
+  .mobile-menu-panel .button {
+    display: flex;
+    width: 100%;
+    font-size: 14px;
+  }
+
+
 
   .header-email {
     display: none;
