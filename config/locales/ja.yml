@@ -1,0 +1,64 @@
+ja:
+  activerecord:
+    models:
+      user: ユーザー
+      user_profile: ユーザー情報
+      food_record: 食事記録
+      body_measurement: 身体の記録
+      favorite_food: お気に入り食品
+    attributes:
+      user:
+        email: メールアドレス
+        password: パスワード
+        password_confirmation: パスワード（確認）
+        current_password: 現在のパスワード
+      user_profile:
+        age: 年齢
+        sex: 性別
+        height_cm: 身長
+        activity_level: 活動レベル
+        target_weight_kg: 目標体重
+        target_body_fat_percentage: 目標体脂肪率
+        current_weight_kg: 現在の体重
+        current_body_fat_percentage: 現在の体脂肪率
+      food_record:
+        user: ユーザー
+        food: 食品
+        recorded_on: 記録日
+        meal_type: 食事区分
+        quantity_g: 摂取量
+        food_id: 食品
+      body_measurement:
+        measured_on: 測定日
+        weight_kg: 体重
+        body_fat_percentage: 体脂肪率
+      favorite_food:
+        food_id: 食品
+
+  errors:
+    format: "%{attribute}%{message}"
+    messages:
+      accepted: "を受諾してください"
+      blank: "を入力してください"
+      confirmation: "が一致しません"
+      empty: "を入力してください"
+      equal_to: "は%{count}にしてください"
+      even: "は偶数にしてください"
+      exclusion: "は予約されています"
+      greater_than: "は%{count}より大きい値にしてください"
+      greater_than_or_equal_to: "は%{count}以上の値にしてください"
+      inclusion: "は一覧にありません"
+      invalid: "は正しい形式で入力してください"
+      less_than: "は%{count}より小さい値にしてください"
+      less_than_or_equal_to: "は%{count}以下の値にしてください"
+      model_invalid: "バリデーションに失敗しました：%{errors}"
+      not_a_number: "は数値で入力してください"
+      not_an_integer: "は整数で入力してください"
+      odd: "は奇数にしてください"
+      other_than: "は%{count}以外の値にしてください"
+      present: "は入力しないでください"
+      required: "を入力してください"
+      taken: "はすでに使用されています"
+      too_long: "は%{count}文字以内で入力してください"
+      too_short: "は%{count}文字以上で入力してください"
+      wrong_length: "は%{count}文字で入力してください"
