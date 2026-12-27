@@ -10,8 +10,12 @@
       <div class="form-errors">
         <p>入力内容を確認してください。</p>
         <ul>
-          <% resource.errors.full_messages.each do |message| %>
-            <li><%= message %></li>
+          <% resource.errors.each do |error| %>
+            <% if error.attribute == :email && error.type == :taken %>
+              <li>入力内容を確認できませんでした。再度お試しください。</li>
+            <% else %>
+              <li><%= error.full_message %></li>
+            <% end %>
           <% end %>
         </ul>
       </div>
